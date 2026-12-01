@@ -1,9 +1,9 @@
+
 streamlit
-opencv-python
+opencv-python-headless
 mediapipe
 numpy
 chromadb
 sentence-transformers
-
 google-genai
 python-dotenv
