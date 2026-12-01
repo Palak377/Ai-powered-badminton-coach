@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badminton Video-RAG Coach</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Computer Vision · RAG · Sports Analytics</p>
+      <h1>AI-Powered Video-RAG Badminton Coach</h1>
+      <p class="subtitle">
+        Extracts pose landmarks and joint angles from practice clips, retrieves domain-specific
+        badminton coaching notes, and generates structured feedback and drill plans.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="{{ streamlit_url }}" target="_blank" rel="noopener noreferrer">
+          Launch Interactive Coach
+        </a>
+        <a class="btn-secondary" href="#demo">View Product Walkthrough</a>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Core Capabilities">
+      <article class="card card-cv">
+        <h2>Pose &amp; Angle Analysis</h2>
+        <p>
+          Tracks body landmarks across sampled frames using MediaPipe and OpenCV, measuring
+          elbow and knee angles against extracted keyframes.
+        </p>
+      </article>
+      <article class="card card-rag">
+        <h2>RAG + Multi-Model Failover</h2>
+        <p>
+          Pairs ChromaDB coaching note retrieval with Gemini structured feedback, automatic
+          503 retry backoff, and model fallback chains.
+        </p>
+      </article>
+      <article class="card card-dash">
+        <h2>Multi-Tab Run Tracking</h2>
+        <p>
+          Carries stroke metrics, Pros/Cons reports, and personalized shadow drill plans across
+          Video Analysis, Dashboard, Progress, and AI Drills views.
+        </p>
+      </article>
+    </section>
+
+    <section class="section sec-pipeline" aria-label="RAG Pipeline Architecture">
+      <div class="section-header">
+        <h2>End-to-End Video-RAG Pipeline</h2>
+        <p>How raw video clips, pose telemetry, and coaching notes flow into structured feedback.</p>
+      </div>
+      <figure class="arch-card">
+        <img
+          src="{{ url_for('static', filename='img/demo/rag_pipeline.png') }}"
+          alt="End-to-end architecture diagram of the Video-RAG Badminton Coach pipeline"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Pipeline Architecture</strong>
+          <span>Video validation, frame extraction, MediaPipe pose angles, ChromaDB note retrieval, and Gemini failover.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="demo" class="section sec-walkthrough">
+      <div class="section-header">
+        <h2>Application Walkthrough</h2>
+        <p>End-to-end pipeline from practice video upload to frame strips, angles, and drills.</p>
+      </div>
+
+      <div class="demo-grid">
+        <figure class="demo-card">
+          <img
+            src="{{ url_for('static', filename='img/demo/home_screen.png') }}"
+            alt="Video upload interface and 5-step coaching pipeline progress"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>1. Video Upload &amp; Pipeline Execution</strong>
+            <span>Validates clips (.mp4, .mov, .avi), selects focus area, and runs the 5-stage analysis pipeline.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="demo-card">
+          <img
+            src="{{ url_for('static', filename='img/demo/Screenshot (375).jpg') }}"
+            alt="Sequential frame strip showing timestamps and joint angles across a stroke"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>2. Frame Strip Progression</strong>
+            <span>Displays sampled frames across timestamps with per-frame angle readouts through the motion.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="demo-card">
+          <img
+            src="{{ url_for('static', filename='img/demo/framesJointangles.jpg') }}"
+            alt="Keyframe overlay showing elbow and knee joint angle measurements"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>3. Keyframe &amp; Joint Angle Extraction</strong>
+            <span>Computes left/right elbow and knee extension angles across detected pose frames.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="demo-card">
+          <img
+            src="{{ url_for('static', filename='img/demo/report.png') }}"
+            alt="Structured coaching report split into Pros, Cons, and Coaching Suggestions"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>4. RAG-Grounded Coaching Report</strong>
+            <span>Synthesizes biomechanics metrics with retrieved coaching notes into Pros, Cons, and Suggestions.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="demo-card demo-card-wide">
+          <img
+            src="{{ url_for('static', filename='img/demo/practice.png') }}"
+            alt="AI Practice Drills session plan tailored to Overhead Clear and Smash"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>5. AI Practice Drill Planner</strong>
+            <span>Generates targeted shadow rep routines and camera-angle tips based on session weak points.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section sec-tech" aria-label="Technology Stack">
+      <div class="section-header">
+        <h2>Tech Stack</h2>
+        <p>Built with lightweight computer vision, vector retrieval, and resilient LLM orchestration.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Vision &amp; Pose</h3>
+          <div class="tags">
+            <span>Python</span>
+            <span>OpenCV</span>
+            <span>MediaPipe</span>
+            <span>NumPy</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>RAG &amp; LLM</h3>
+          <div class="tags">
+            <span>Google GenAI (Gemini)</span>
+            <span>ChromaDB</span>
+            <span>Sentence-Transformers</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>Web &amp; Deployment</h3>
+          <div class="tags">
+            <span>Streamlit</span>
+            <span>Flask</span>
+            <span>HTML5 / CSS3</span>
+            <span>Vercel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">AI-Powered Video-RAG Badminton Coach</p>
+        <p class="footer-copy">Built by Palak
