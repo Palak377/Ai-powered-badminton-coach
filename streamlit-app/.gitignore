@@ -1,0 +1,23 @@
+# Virtual environment & Python artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Secrets & local environment files
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Model caches & local storage
+.cache/
+storage/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
