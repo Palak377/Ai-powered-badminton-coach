@@ -7,14 +7,14 @@
   --accent: #38bdf8;
   --accent-text: #0f172a;
   --border: #384152;
-  
+
   /* Feature Headings Palette */
   --color-blue: #38bdf8;
   --color-green: #34d399;
   --color-purple: #c084fc;
   --color-orange: #fb923c;
   --color-pink: #f472b6;
-  
+
   /* Gradients */
   --grad-hero: linear-gradient(135deg, #60a5fa 0%, #34d399 50%, #c084fc 100%);
   --grad-cv: linear-gradient(135deg, #38bdf8, #818cf8);
@@ -40,7 +40,7 @@ body {
 }
 
 .page {
-  max-width: 1080px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 4rem 1.5rem 3rem;
 }
@@ -63,8 +63,10 @@ h1 {
   font-size: clamp(2.2rem, 4.5vw, 3.4rem);
   line-height: 1.15;
   margin: 0 0 1.25rem;
+  color: #38bdf8;
   background: var(--grad-hero);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 800;
 }
@@ -112,7 +114,7 @@ h1 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
 }
 
@@ -129,7 +131,6 @@ h1 {
   border-color: #4b5563;
 }
 
-/* Feature Specific Heading Colors */
 .card h2 {
   font-size: 1.2rem;
   margin: 0 0 0.65rem;
@@ -176,7 +177,6 @@ h1 {
   font-weight: 700;
 }
 
-/* Section Header Specific Colors */
 .sec-pipeline h2 {
   background: linear-gradient(135deg, #60a5fa, #c084fc);
   -webkit-background-clip: text;
@@ -236,16 +236,11 @@ h1 {
   font-size: 0.92rem;
 }
 
+/* Vertical walkthrough layout */
 .demo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-  gap: 1.5rem;
-}
-
-@media (max-width: 520px) {
-  .demo-grid {
-    grid-template-columns: 1fr;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
 }
 
 .demo-card {
@@ -258,27 +253,42 @@ h1 {
   flex-direction: column;
 }
 
-.demo-card-wide {
-  grid-column: 1 / -1;
+.demo-media {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .demo-card img {
   width: 100%;
-  height: 250px;
-  object-fit: cover;
-  object-position: top left;
-  border-bottom: 1px solid var(--border);
-  background: #ffffff;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+  border-radius: 0.4rem;
+}
+
+/* Compact sizing specifically for the coaching report screenshot */
+.demo-card img.report-image {
+  max-width: 560px;
+  max-height: 210px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
 .demo-card figcaption {
-  padding: 1.1rem 1.25rem;
+  padding: 1.15rem 1.35rem;
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
-/* Step-specific colorful headings */
 .demo-card:nth-child(1) figcaption strong { color: #38bdf8; }
 .demo-card:nth-child(2) figcaption strong { color: #c084fc; }
 .demo-card:nth-child(3) figcaption strong { color: #34d399; }
@@ -340,7 +350,7 @@ h1 {
 }
 
 .footer-inner {
-  max-width: 1080px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 2.2rem 1.5rem;
   display: flex;

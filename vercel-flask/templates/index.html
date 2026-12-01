@@ -73,11 +73,13 @@
 
       <div class="demo-grid">
         <figure class="demo-card">
-          <img
-            src="{{ url_for('static', filename='img/demo/home_screen.png') }}"
-            alt="Video upload interface and 5-step coaching pipeline progress"
-            loading="lazy"
-          />
+          <div class="demo-media">
+            <img
+              src="{{ url_for('static', filename='img/demo/home_screen.png') }}"
+              alt="Video upload interface and 5-step coaching pipeline progress"
+              loading="lazy"
+            />
+          </div>
           <figcaption>
             <strong>1. Video Upload &amp; Pipeline Execution</strong>
             <span>Validates clips (.mp4, .mov, .avi), selects focus area, and runs the 5-stage analysis pipeline.</span>
@@ -85,11 +87,13 @@
         </figure>
 
         <figure class="demo-card">
-          <img
-            src="{{ url_for('static', filename='img/demo/framestrips.jpg') }}"
-            alt="Sequential frame strip showing timestamps and joint angles across a stroke"
-            loading="lazy"
-          />
+          <div class="demo-media">
+            <img
+              src="{{ url_for('static', filename='img/demo/framestrips.jpg') }}"
+              alt="Sequential frame strip showing timestamps and joint angles across a stroke"
+              loading="lazy"
+            />
+          </div>
           <figcaption>
             <strong>2. Frame Strip Progression</strong>
             <span>Displays sampled frames across timestamps with per-frame angle readouts through the motion.</span>
@@ -97,11 +101,13 @@
         </figure>
 
         <figure class="demo-card">
-          <img
-            src="{{ url_for('static', filename='img/demo/framesJointangles.jpg') }}"
-            alt="Keyframe overlay showing elbow and knee joint angle measurements"
-            loading="lazy"
-          />
+          <div class="demo-media">
+            <img
+              src="{{ url_for('static', filename='img/demo/framesJointangles.jpg') }}"
+              alt="Keyframe overlay showing elbow and knee joint angle measurements"
+              loading="lazy"
+            />
+          </div>
           <figcaption>
             <strong>3. Keyframe &amp; Joint Angle Extraction</strong>
             <span>Computes left/right elbow and knee extension angles across detected pose frames.</span>
@@ -109,23 +115,28 @@
         </figure>
 
         <figure class="demo-card">
-          <img
-            src="{{ url_for('static', filename='img/demo/report.png') }}"
-            alt="Structured coaching report split into Pros, Cons, and Coaching Suggestions"
-            loading="lazy"
-          />
+          <div class="demo-media">
+            <img
+              src="{{ url_for('static', filename='img/demo/report.png') }}"
+              alt="Structured coaching report split into Pros, Cons, and Coaching Suggestions"
+              loading="lazy"
+              class="report-image"
+            />
+          </div>
           <figcaption>
             <strong>4. RAG-Grounded Coaching Report</strong>
             <span>Synthesizes biomechanics metrics with retrieved coaching notes into Pros, Cons, and Suggestions.</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card demo-card-wide">
-          <img
-            src="{{ url_for('static', filename='img/demo/practice.png') }}"
-            alt="AI Practice Drills session plan tailored to Overhead Clear and Smash"
-            loading="lazy"
-          />
+        <figure class="demo-card">
+          <div class="demo-media">
+            <img
+              src="{{ url_for('static', filename='img/demo/practice.png') }}"
+              alt="AI Practice Drills session plan tailored to Overhead Clear and Smash"
+              loading="lazy"
+            />
+          </div>
           <figcaption>
             <strong>5. AI Practice Drill Planner</strong>
             <span>Generates targeted shadow rep routines and camera-angle tips based on session weak points.</span>
@@ -174,4 +185,14 @@
     <div class="footer-inner">
       <div>
         <p class="footer-title">AI-Powered Video-RAG Badminton Coach</p>
-        <p class="footer-copy">Built by Palak
+        <p class="footer-copy">Built by Palak Shaw · Computer Vision &amp; Retrieval-Augmented Coaching System</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ streamlit_url }}" target="_blank" rel="noopener noreferrer">Live App</a>
+        <a href="https://github.com/Palak377/Ai-powered-badminton-coach" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:palakshaw05@gamil.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
